@@ -14,7 +14,7 @@ Based on that previously exposed, supporting PWM frequency customization at `Mot
 ## Defining the frequency
 The SAMD21_turbo_PWM library uses the Processor Generic Clock as PWM source, what means using a base frequency of 48Mhz. As exposed in [2](#r2) and [3](#r3), this source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. Specifically, the PWM frequency in kHz is defined by the formula:
 
-![](https://bit.ly/3u6OpCH)
+![](https://bit.ly/3b7g5hY)
 
 Where:
 * _GCLK_ is the Generic Clock frequency, in kHz. Since SAMD21_turbo_PWM uses the Processor Generic Clock as source, this value is 48000.
@@ -63,6 +63,7 @@ The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2, what determines 
 Therefore, given a PWM pin and the specific Arduino board model the TCC can be set. That allows inhibiting the user of setting the desired TCC and, instead, just asking for the source PWM pin and then setting the TCC by using the table above.
 
 # References
-<a name="r1"></a>1. [Controlling Brushed DC Motors Using PWM](https://www.machinedesign.com/materials/article/21125511/controlling-brushed-dc-motors-using-pwm)
-<a name="r2"></a>2. [Arduino Zero (SAMD21) Raw PWM Using CMSIS](https://shawnhymel.com/1710/arduino-zero-samd21-raw-pwm-using-cmsis/)
-<a name="r3"></a>3. [Changing Arduino Zero PWM Frequency (Arduino forum)](https://forum.arduino.cc/index.php?topic=346731.0)
+1. <a name="r1"></a>[Controlling Brushed DC Motors Using PWM](https://www.machinedesign.com/materials/article/21125511/controlling-brushed-dc-motors-using-pwm)
+2. <a name="r2"></a>[Arduino Zero (SAMD21) Raw PWM Using CMSIS](https://shawnhymel.com/1710/arduino-zero-samd21-raw-pwm-using-cmsis/)
+3. <a name="r3"></a>[Changing Arduino Zero PWM Frequency (Arduino forum)](https://forum.arduino.cc/index.php?topic=346731.0)
+4. <a name="r4"></a>[SAMD21_turbo_PWM Library](https://github.com/ocrdu/Arduino_SAMD21_turbo_PWM)
