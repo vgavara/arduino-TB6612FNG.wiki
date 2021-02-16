@@ -46,7 +46,7 @@ The above formula calculates the PWM frequency given a PER value. If the PER val
 ## PWM pins
 As previously said regarding custom PWM, the frequency source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. In practical terms, the used TCC also determines what Arduino pins can be used as PWM source.
 
-The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2 that define this potential PWM source pins depending on the Arduino board:
+The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2, what determines the potential PWM source pins depending on the Arduino board:
 
 |Board       |   TCC|   PWM source pins|
 |------------|------|------------------|
@@ -59,6 +59,8 @@ The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2 that define this 
 |MKR series  |     0|        4, 5, 6, 7|
 |            |     1|              2, 3|
 |            |     2|              8, 9|
+
+Therefore, given a PWM pin and the specific Arduino board model the TCC can be set. That allows inhibiting the user of setting the desired TCC and, instead, just asking for the source PWM pin and then setting the TCC by using the table above.
 
 # References
 <a name="r1"></a>1. [Controlling Brushed DC Motors Using PWM](https://www.machinedesign.com/materials/article/21125511/controlling-brushed-dc-motors-using-pwm)
