@@ -11,10 +11,10 @@ The default PWM frequency on SAMD12-based Arduinos is fixed to 732Hz, whereas th
 Based on that previously exposed, supporting PWM frequency customization at `Motor` class level is both feasible and desirable. For that purpose, specific hardware libraries exist and can be used, though the scope of this document only covers the frequency customization on SAMD21 based Arduinos by using the library [SAMD21_turbo_PWM](https://github.com/ocrdu/Arduino_SAMD21_turbo_PWM).
 
 # Applying frequency customization
-SAMD21_turbo_PWM uses the Processor Generic Clock as PWM source, what means using a base frequency of 48Mhz. As exposed in [2](#r2) and [3](#r3), this source can be connected to different different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. Specifically, the PWM frequency in kHz is defined by the formula:
+## Defining the frequency
+The SAMD21_turbo_PWM library uses the Processor Generic Clock as PWM source, what means using a base frequency of 48Mhz. As exposed in [2](#r2) and [3](#r3), this source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. Specifically, the PWM frequency in kHz is defined by the formula:
 
 ![](https://bit.ly/3u6OpCH)
-
 
 Where:
 * _GCLK_ is the Generic Clock frequency, in kHz. Since SAMD21_turbo_PWM uses the Processor Generic Clock as source, this value is 48000.
@@ -27,17 +27,38 @@ _PER_ value also determines the PWM duty cycle resolution based on the formula:
 
 ![](https://bit.ly/3bdX2CC)
 
-With the above values, the PWM resolution will range from 256 at 100kHz (the default Arduino PWM resolution) to above 1024 for frequencies below 23,4kHz as shown in this table:
+With the above values, the PWM resolution would range from 256 steps at 100kHz (the default Arduino PWM resolution) to above 1024 steps for frequencies below 23,4kHz as shown in this table:
 
-| Resolution | Lower Frequency  (kHz) | Higher Frequency (kHz) |
-|------------|------------------------|------------------------|
-| 256        | 100                    | 96,1                   |
-| 512        | 95,7                   | 47                     |
-| 1024       | 46,9                   | 23,5                   |
-| >=2048     | 23,4                   | 0,7                    |
+| Resolution | Higher Frequency  (kHz) | Lower Frequency (kHz) |
+|------------|-------------------------|-----------------------|
+| 256        | 100                     | 96,1                  |
+| 512        | 95,7                    | 47                    |
+| 1024       | 46,9                    | 23,5                  |
+| >=2048     | 23,4                    | 0,7                   |
 
+## Calculating PER given a user frequency
+The above formula calculates the PWM frequency given a PER value. If the PER value must be calculated given a PWM frequency, this formula must be used:
 
-Specifically, SAMD21_turbo_PWM works with TCC0, TCC1 and TCC2 that for the purposes of this document determine what
+![](https://bit.ly/2OBb0a0)
+
+... being _PWMFreq_ the desired PWM frequency, in kHz. The result must be rounded to get an integer _PER_ value. Using this formula, the PWM frequency calculation can be abstracted to the user and, instead of setting it based on a _PER_ value, the _PER_ value can be calculated from a PWM frequency.
+
+## PWM pins
+As previously said regarding custom PWM, the frequency source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. In practical terms, the used TCC also determines what Arduino pins can be used as PWM source.
+
+The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2 that define this potential PWM source pins depending on the Arduino board:
+
+|Board       |   TCC|   PWM source pins|
+|------------|------|------------------|
+|Nano 33 IoT |     0|           5, 6, 8|
+|            |     1|              4, 7|
+|            |     2|            11, 13|
+|Zero        |     0|      3, 4, 10, 12|
+|            |     1|              8, 9|
+|            |     2|            11, 13|
+|MKR series  |     0|        4, 5, 6, 7|
+|            |     1|              2, 3|
+|            |     2|              8, 9|
 
 # References
 <a name="r1"></a>1. [Controlling Brushed DC Motors Using PWM](https://www.machinedesign.com/materials/article/21125511/controlling-brushed-dc-motors-using-pwm)
