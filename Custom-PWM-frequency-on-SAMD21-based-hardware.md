@@ -1,3 +1,13 @@
+# Table of contents
+
+- [Abstract](#abstract)
+- [Background](#background)
+- [Applying frequency customization](#applying-frequency-customization)
+  * [Defining the frequency](#defining-the-frequency)
+  * [Calculating PER given a user frequency](#calculating-per-given-a-user-frequency)
+  * [PWM pins](#pwm-pins)
+- [References](#references)
+
 # Abstract
 This document exposes the integration of the library [SAMD21_turbo_PWM](https://github.com/ocrdu/Arduino_SAMD21_turbo_PWM) into Arduino_TB6612FNG in order to support driving motors using a custom PWM frequency.
 
