@@ -35,7 +35,7 @@ For the specific need of customizing the frequency for driving a motor via a Tos
 
 _PER_ value also determines the PWM duty cycle resolution based on the formula:
 
-![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f324f4262306130.png)
+![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33626458324343.png)
 
 With the above values, the PWM resolution would range from 256 steps at 100kHz (the default Arduino PWM resolution) to above 1024 steps for frequencies below 23,4kHz as shown in this table:
 
@@ -49,7 +49,7 @@ With the above values, the PWM resolution would range from 256 steps at 100kHz (
 ## Calculating PER given a user frequency
 The above formula calculates the PWM frequency given a PER value. If the PER value must be calculated given a PWM frequency, this formula must be used:
 
-![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33626458324343.png)
+![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f324f4262306130.png)
 
 ... being _PWMFreq_ the desired PWM frequency, in kHz. The result must be rounded to get an integer _PER_ value. Using this formula, the PWM frequency calculation can be abstracted to the user and, instead of setting it based on a _PER_ value, the _PER_ value can be calculated from a PWM frequency.
 
