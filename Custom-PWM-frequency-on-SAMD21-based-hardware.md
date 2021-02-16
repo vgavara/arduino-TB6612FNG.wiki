@@ -24,7 +24,7 @@ Based on that previously exposed, supporting PWM frequency customization at `Mot
 ## Defining the frequency
 The SAMD21_turbo_PWM library uses the Processor Generic Clock as PWM source, what means using a base frequency of 48Mhz. As exposed in [2](#r2) and [3](#r3), this source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. Specifically, the PWM frequency in kHz is defined by the formula:
 
-![](https://bit.ly/3b7g5hY)
+![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33623767356859.png)
 
 Where:
 * _GCLK_ is the Generic Clock frequency, in kHz. Since SAMD21_turbo_PWM uses the Processor Generic Clock as source, this value is 48000.
@@ -35,7 +35,7 @@ For the specific need of customizing the frequency for driving a motor via a Tos
 
 _PER_ value also determines the PWM duty cycle resolution based on the formula:
 
-![](https://bit.ly/3bdX2CC)
+![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f324f4262306130.png)
 
 With the above values, the PWM resolution would range from 256 steps at 100kHz (the default Arduino PWM resolution) to above 1024 steps for frequencies below 23,4kHz as shown in this table:
 
@@ -49,7 +49,7 @@ With the above values, the PWM resolution would range from 256 steps at 100kHz (
 ## Calculating PER given a user frequency
 The above formula calculates the PWM frequency given a PER value. If the PER value must be calculated given a PWM frequency, this formula must be used:
 
-![](https://bit.ly/2OBb0a0)
+![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33626458324343.png)
 
 ... being _PWMFreq_ the desired PWM frequency, in kHz. The result must be rounded to get an integer _PER_ value. Using this formula, the PWM frequency calculation can be abstracted to the user and, instead of setting it based on a _PER_ value, the _PER_ value can be calculated from a PWM frequency.
 
