@@ -12,32 +12,35 @@
 This document exposes the integration of the library [SAMD21_turbo_PWM](https://github.com/ocrdu/Arduino_SAMD21_turbo_PWM) into Arduino_TB6612FNG in order to support driving motors using a custom PWM frequency.
 
 # Background
-When driving DC motors with PWM, a careful frequency selection greatly improves both performance and motor life ([1](#r1)).
+When driving DC motors with PWM, a careful frequency customization greatly improves both performance and motor life ([1](#r1)). Frequencies in the range of kiloHertz, specially above the human sonic limit (20kHz) are desirable.
 
-Though the PWM frequency on Arduinos can be customized, it requires deep knowledges on each specific Arduino hardware platform. That implies the usage of specific, hardware-dependant libraries when dealing with PWM frequency customization.
+Though the PWM frequency on Arduinos can be customized, it requires deep knowledges on each specific Arduino hardware platform. That implies using specific, hardware-dependant libraries when dealing with PWM frequency customization.
 
-The default PWM frequency on SAMD12-based Arduinos is fixed to 732Hz, whereas the max switching frequency of Toshiba TB6612FNG driver is 100kHz. Therefore, there is a considerable difference between the generator PWM frequency and the driver absolute maximum switching value.
+The default PWM frequency on SAMD21-based Arduinos is fixed to 732Hz, whereas the max switching frequency of Toshiba TB6612FNG driver is 100kHz. Therefore there is an important difference (99,3kHz) between the generator PWM frequency and the driver absolute maximum switching value.
 
 Based on that previously exposed, supporting PWM frequency customization at `Motor` class level is both feasible and desirable. For that purpose, specific hardware libraries exist and can be used, though the scope of this document only covers the frequency customization on SAMD21 based Arduinos by using the library [SAMD21_turbo_PWM](https://github.com/ocrdu/Arduino_SAMD21_turbo_PWM).
 
 # Applying frequency customization
-## Defining the frequency
+## Customizing the frequency
 The SAMD21_turbo_PWM library uses the Processor Generic Clock as PWM source, what means using a base frequency of 48Mhz. As exposed in [2](#r2) and [3](#r3), this source can be connected to different Timers/Counters for Control (TCC) that are in charge of generating the desired PWM frequency and duty cycle based on the user configuration. Specifically, the PWM frequency in kHz is defined by the formula:
 
 ![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33623767356859.png)
 
 Where:
-* _GCLK_ is the Generic Clock frequency, in kHz. Since SAMD21_turbo_PWM uses the Processor Generic Clock as source, this value is 48000.
+* _GCLK_ is the Generic Clock frequency, in kHz. Since SAMD21_turbo_PWM uses the Processor Generic Clock as source (48MHz), this value is 48000kHz.
 * _N_ is the prescaler value.
-* _PER_ is the PERIOD register value. Depending on specific conditions out of the scope of this document, the PER register can have a size of 16 or 24 bits.
+* _PER_ is the PERIOD register value. Depending on specific conditions out of the scope of this document, the PER register can have a size of 16 or 24 bits, what means that in the worst case (16 bits) it can take values from 0 to 65535.
 
-For the specific need of customizing the frequency for driving a motor via a Toshiba TB6612FNG, _N_ can be set to 1 while _PER_ must range from 240 (PWM frequency = 100 kHz, ie, the max. TB6612FNG switching frequency) to 32768 (PWM frequency = 732 Hz, ie, the default Arduino frequency).
+For the specific need of customizing the frequency for driving a motor via a Toshiba TB6612FNG, _N_ can be set constant to its minimum value (1) while _PER_ can range from 240 (PWM frequency = 100 kHz, ie, the max. TB6612FNG switching frequency) to 32768 (PWM frequency = 732 Hz, ie, the default Arduino frequency). This value can be stored in 16 bits, that is the smaller size for the _PER_ register, so there is no need of constraining it based on the register size.
 
-_PER_ value also determines the PWM duty cycle resolution based on the formula:
+## PWM duty cycle resolution
+_PER_ value also determines the PWM duty cycle resolution. The standard PWM resolution on Arduinos is 256 steps, what means that it can take values from 0 to 255. On the other hand, the maximum resolution managed by the SAMD21_turbo_PWM library is 1000. Therefore we must choose _PER_ values that range between the Arduino standard PWM resolution (256) and, at least, the SAMD21_turbo_PWM library resolution (1000). 
+
+The custom PWM duty cycle resolution on SAMD21 Arduinos is based on the formula:
 
 ![](https://github.com/VGavara/ArduinoTB6612FNG/blob/main/docs/images/68747470733a2f2f6269742e6c792f33626458324343.png)
 
-With the above values, the PWM resolution would range from 256 steps at 100kHz (the default Arduino PWM resolution) to above 1024 steps for frequencies below 23,4kHz as shown in this table:
+With the above _PER_ value range (240-32768), the PWM resolution would range from 256 steps at 100kHz (the default Arduino PWM resolution) to above 1024 steps for frequencies below 23,4kHz (above the maximum SAMD21_turbo_PWM library), as shown in this table:
 
 | Resolution | Higher Frequency  (kHz) | Lower Frequency (kHz) |
 |------------|-------------------------|-----------------------|
