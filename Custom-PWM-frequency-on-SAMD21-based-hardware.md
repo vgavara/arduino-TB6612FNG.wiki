@@ -4,6 +4,7 @@
 - [Background](#background)
 - [Applying frequency customization](#applying-frequency-customization)
   * [Defining the frequency](#defining-the-frequency)
+  * [PWM duty cycle resolution](#pwm-duty-cycle-resolution)
   * [Calculating PER given a user frequency](#calculating-per-given-a-user-frequency)
   * [PWM pins](#pwm-pins)
 - [References](#references)
