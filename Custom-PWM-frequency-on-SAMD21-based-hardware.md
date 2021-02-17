@@ -64,7 +64,7 @@ The SAMD21_turbo_PWM library can work with TCC0, TCC1 and TCC2, what determines 
 
 |Board       |   TCC|   PWM source pins|
 |------------|------|------------------|
-|Nano 33 IoT |     0|           5, 6, 8|
+|Nano 33 IoT |     0|       5, 6, 8, 12|
 |            |     1|              4, 7|
 |            |     2|            11, 13|
 |Zero        |     0|      3, 4, 10, 12|
