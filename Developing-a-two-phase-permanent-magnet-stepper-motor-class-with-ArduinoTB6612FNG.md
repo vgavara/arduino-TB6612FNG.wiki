@@ -28,7 +28,7 @@ The simplest way of driving a two-phase PM motor is based on a sequence of four 
 This way of driving an stepper motor is called full-step single-coil mode, since the rotor moves from one coil (winding) to another in a single step. This mode provides minimal torque, and so it cannot be used with high loads. However, it does minimize power consumption. With this mode, the minimum motor resolution is 360°/(4 * number of winding sets), ie, in the case of a stepper motor with 4 windings, each step would rotate the motor 90°.
 
 ### Half-step dual-coil mode
-Instead of fully energizing one winding group (A-A' or B-B') whereas not energizing the other, and therefore moving the rotor from one winding to the adjacent in each step, Half-step dual-coil mode modulates the energy on each winding group, so the transition from one winding to other is done not in one step but in two (see [figure 7](https://www.automate.org/userAssets/mcaUploads/image/Feb14_mca_stepper_fig7.jpg) on [reference 1](#r1).
+Instead of fully energizing one winding group (A-A' or B-B') whereas not energizing the other, and therefore moving the rotor from one winding to the adjacent in each step, Half-step dual-coil mode modulates the energy on each winding group, so the transition from one winding to other is done not in one step but in two (see [figure 7](https://www.automate.org/userAssets/mcaUploads/image/Feb14_mca_stepper_fig7.jpg) on [reference 1](#r1)).
 
 In this way, motor resolution is higher (two times the resolution of full-step single-coil mode), the motor torque is also higher, motor vibration is reduced and exciting resonances are avoided, getting a smoother, quieter motion. However, in this mode the motor consumes more energy and its management is more complex.
 
