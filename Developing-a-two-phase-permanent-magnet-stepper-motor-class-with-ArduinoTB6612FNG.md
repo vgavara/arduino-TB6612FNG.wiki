@@ -4,7 +4,7 @@
 - [Background](#background)
   * [Motor construction](#motor-construction)
   * [Controlling the motor](#controlling-the-motor)
-  * [Using the TB6612FNG](#using-the-tb6612fng)
+  * [Using the TB6612FNG as stepper driver](#using-the-tb6612fng-as-stepper-driver)
 - [Implementation](#implementation)
 - [References](#references)
 
@@ -34,18 +34,25 @@ Instead of fully energizing one winding group (A-A' or B-B') whereas not energiz
 
 In this way, motor resolution is higher (two times the resolution of full-step single-coil mode), motor vibration is reduced and exciting resonances are avoided, getting a smoother, quieter motion. However, in this mode the motor consumes more energy and its control becomes more complex.
 
-Half-step dual-coil mode motion is based in a sequence of eight steps:
-1. Windings A-A' are fully positively energized while windings B-B' are not energized. This step is equivalent to the step 1 in full-step single-coil mode.
+Half-step dual-coil mode motion is based in a sequence of eight stages:
+1. Windings A-A' are fully positively energized while windings B-B' are not energized. This stage is equivalent to the step 1 in full-step single-coil mode.
 2. Windings A-A' and B-B' are partially, positively energized. This makes the rotor positive pole to be attracted by the coil A and B (negative pole is attracted by coils A' and B'), so it performs a half step.
-3. Windings B-B' are fully positively energized while windings A-A' are not energized. This makes the rotor fully facing windings B (positive pole) and B' (negative pole). This step is equivalent to the step 2 in full-step single-coil mode.
+3. Windings B-B' are fully positively energized while windings A-A' are not energized. This makes the rotor fully facing windings B (positive pole) and B' (negative pole). This stage is equivalent to the step 2 in full-step single-coil mode.
 4. Windings B-B' are partially positively energized while windings A-A' are partially negatively energized. This makes the positive rotor to stay in an intermediate position between windings B and A'.
-5. Windings A-A' are fully negatively energized whereas windings B-B' are not energized. This step is equivalent to step 3 in full-step single-coil mode.
+5. Windings A-A' are fully negatively energized whereas windings B-B' are not energized. This stage is equivalent to step 3 in full-step single-coil mode.
 6. Windings A-A' and B-B' are partially negatively energized, what makes the rotor positive pole to move to an intermediate position between windings A' and B'.
-7. Windings B-B' are fully negatively energized while windings A-A' are not energized. This step is equivalent to step 4 in full-step single-coil mode.
+7. Windings B-B' are fully negatively energized while windings A-A' are not energized. This stage is equivalent to step 4 in full-step single-coil mode.
 7. Windings B-B' are partially negatively energized while windings A-A' are partially positively energized, what makes the rotor positive pole moving to an intermediate position between windings B' and A.
 
-## Using the TB6612FNG
-As exposed, controlling a two-pole stepper motor with a Toshiba TB6612FNG is basically the same that controlling two motors, representing each motor an stepper winding type. Rotating a motor at a given duty cycle clockwise or counterclockwise is equivalent to fully (100% duty cycle) or partially energizing an stepper winding positively or negatively, whereas stopping a motor is equivalent to not energizing a winding.
+### Microstepping
+Microstepping is the generalization of the concept behind the half-step dual-coil mode: Instead of performing full steps from one winding to another by fully energyzing one winding while stop energizing the other, one or several intermediate positions can be reached by partially energizing the winding. In this way, half-step dual-coil mode performs 1 microstep (stages 2, 4, 6 and 8) between two steps (stages 1, 3, 5 and 7).
+
+As expected, microstepping improves the stepper nominal resolution, defined by its phisical construction, by increasing the stepper precision in a magnitude of _m_+1, being _m_ the supported microsteps. Therefore, driving an stepper motor in half-step dual-coil mode (1 microsteps) would increase the motor precision by 50% (1/(_microsteps_+1)), what would mean a resolution of 45° in a stepper motor with a nominal resolution of 90°.
+
+## Using the TB6612FNG as stepper driver
+Based on that exposed, driving a two-pole PM stepper motor with a Toshiba TB6612FNG is basically the same that driving two motors, representing each motor an stepper winding type (A-A' or B-B'). Rotating a motor at a given duty cycle clockwise or counterclockwise is equivalent to fully (100% duty cycle) or partially energizing an stepper winding positively or negatively, whereas stopping a motor is equivalent to not energizing a winding. Microstepping, or winding partial energization, can by achieved by stating different PWM dutty cycles in each driver motor PWM input.
+
+The TB6612FNG is referred in the paragraph above as driver, and therefore a controller is necessary for optimally implementing the stepper control. In that sense, the next section introduces the basics for controlling, from a software point of view, a two-phase PM stepper motor. In last term, this information will be used for creating a `Stepper` class as part of the [ArduinoTB6612FNG](https://github.com/VGavara/ArduinoTB6612FNG) Arduino library that will allow controlling a two-phase PM stepper motor using a TB6612FNG as driver and an Arduino as controller.
  
 # Implementation
 
